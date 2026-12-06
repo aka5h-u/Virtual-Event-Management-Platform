@@ -4,6 +4,8 @@ const {
   isDateValid,
   isEventIdValid,
 } = require("../utils/validate");
+
+const { sendRegisterationEmail } = require("../utils/mailer");
 const eventModel = require("../models/events.model");
 
 const createEvent = async (req, res) => {
@@ -171,6 +173,7 @@ const registerEvent = async (req, res) => {
     res
       .status(201)
       .json({ title: event.title, id: event.id, date: event.scheduledAt });
+    sendRegisterationEmail(user.email, event);
   } catch (error) {
     console.error(error);
     res.status(500).json({ message: "Internal server error" });
